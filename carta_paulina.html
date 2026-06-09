@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Paulina</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff8e1 0%, #fffde7 50%, #f9fbe7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lato', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      padding: 50px 60px;
+      max-width: 600px;
+      width: 90%;
+      position: relative;
+      text-align: center;
+      border: 2px solid #fff9c4;
+    }
+
+    /* ── Sunflowers SVG row ── */
+    .flowers {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .sunflower {
+      width: 80px;
+      height: 80px;
+      animation: sway 3s ease-in-out infinite;
+    }
+    .sunflower:nth-child(1) { animation-delay: 0s;    width: 64px; height: 64px; }
+    .sunflower:nth-child(2) { animation-delay: 0.4s;  width: 90px; height: 90px; }
+    .sunflower:nth-child(3) { animation-delay: 0.8s;  width: 76px; height: 76px; }
+    .sunflower:nth-child(4) { animation-delay: 1.2s;  width: 90px; height: 90px; }
+    .sunflower:nth-child(5) { animation-delay: 1.6s;  width: 64px; height: 64px; }
+
+    @keyframes sway {
+      0%,100% { transform: rotate(-4deg) translateY(0); }
+      50%      { transform: rotate(4deg)  translateY(-5px); }
+    }
+
+    /* ── Name ── */
+    .name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      color: #e65100;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, #ffb300, #ff6f00);
+      border-radius: 2px;
+      margin: 0 auto 28px;
+    }
+
+    /* ── Message ── */
+    .message {
+      font-size: 1.05rem;
+      color: #5d4037;
+      line-height: 1.9;
+      font-weight: 300;
+      margin-bottom: 32px;
+    }
+
+    .message strong {
+      color: #e65100;
+      font-weight: 400;
+    }
+
+    /* ── Eyes quote ── */
+    .quote {
+      background: linear-gradient(135deg, #fff8e1, #fffde7);
+      border-left: 4px solid #ffb300;
+      border-radius: 8px;
+      padding: 16px 22px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      color: #bf360c;
+      margin-bottom: 32px;
+      font-style: italic;
+    }
+
+    /* ── Bottom flowers ── */
+    .flowers-bottom {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .sunflower-small {
+      width: 44px;
+      height: 44px;
+      animation: sway 3s ease-in-out infinite;
+    }
+    .sunflower-small:nth-child(1) { animation-delay: 0.2s; }
+    .sunflower-small:nth-child(2) { animation-delay: 0.7s; }
+    .sunflower-small:nth-child(3) { animation-delay: 1.1s; }
+
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      color: #a1887f;
+    }
+
+    /* ── Corner decorations ── */
+    .corner {
+      position: absolute;
+      opacity: 0.15;
+    }
+    .corner-tl { top: 12px; left: 12px; transform: rotate(30deg); }
+    .corner-tr { top: 12px; right: 12px; transform: rotate(-30deg); }
+    .corner-bl { bottom: 12px; left: 12px; transform: rotate(-30deg); }
+    .corner-br { bottom: 12px; right: 12px; transform: rotate(30deg); }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- corner tiny sunflowers -->
+  <svg class="corner corner-tl" width="40" height="40" viewBox="0 0 40 40"><use href="#sf"/></svg>
+  <svg class="corner corner-tr" width="40" height="40" viewBox="0 0 40 40"><use href="#sf"/></svg>
+  <svg class="corner corner-bl" width="40" height="40" viewBox="0 0 40 40"><use href="#sf"/></svg>
+  <svg class="corner corner-br" width="40" height="40" viewBox="0 0 40 40"><use href="#sf"/></svg>
+
+  <!-- hidden SVG symbol -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="sf" viewBox="0 0 100 100">
+        <!-- petals -->
+        <g fill="#FDD835">
+          <ellipse cx="50" cy="18" rx="7" ry="14"/>
+          <ellipse cx="50" cy="18" rx="7" ry="14" transform="rotate(30 50 50)"/>
+          <ellipse cx="50" cy="18" rx="7" ry="14" transform="rotate(60 50 50)"/>
+          <ellipse cx="50" cy="18" rx="7" ry="14" transform="rotate(90 50 50)"/>
+          <ellipse cx="50" cy="18" rx="7" ry="14" transform="rotate(120 50 50)"/>
+          <ellipse cx="50" cy="18" rx="7" ry="14" transform="rotate(150 50 50)"/>
+          <ellipse cx="50" cy="18" rx="7" ry="14" transform="rotate(180 50 50)"/>
+          <ellipse cx="50" cy="18" rx="7" ry="14" transform="rotate(210 50 50)"/>
+          <ellipse cx="50" cy="18" rx="7" ry="14" transform="rotate(240 50 50)"/>
+          <ellipse cx="50" cy="18" rx="7" ry="14" transform="rotate(270 50 50)"/>
+          <ellipse cx="50" cy="18" rx="7" ry="14" transform="rotate(300 50 50)"/>
+          <ellipse cx="50" cy="18" rx="7" ry="14" transform="rotate(330 50 50)"/>
+        </g>
+        <!-- center -->
+        <circle cx="50" cy="50" r="18" fill="#4E342E"/>
+        <circle cx="50" cy="50" r="13" fill="#6D4C41"/>
+        <!-- seed dots -->
+        <circle cx="44" cy="44" r="2" fill="#3E2723" opacity="0.7"/>
+        <circle cx="50" cy="42" r="2" fill="#3E2723" opacity="0.7"/>
+        <circle cx="56" cy="44" r="2" fill="#3E2723" opacity="0.7"/>
+        <circle cx="42" cy="50" r="2" fill="#3E2723" opacity="0.7"/>
+        <circle cx="50" cy="50" r="2" fill="#3E2723" opacity="0.7"/>
+        <circle cx="58" cy="50" r="2" fill="#3E2723" opacity="0.7"/>
+        <circle cx="44" cy="56" r="2" fill="#3E2723" opacity="0.7"/>
+        <circle cx="50" cy="58" r="2" fill="#3E2723" opacity="0.7"/>
+        <circle cx="56" cy="56" r="2" fill="#3E2723" opacity="0.7"/>
+        <!-- stem -->
+        <rect x="47" y="67" width="6" height="22" rx="3" fill="#558B2F"/>
+        <!-- leaf -->
+        <ellipse cx="38" cy="80" rx="12" ry="5" fill="#689F38" transform="rotate(-30 38 80)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- top flowers row -->
+  <div class="flowers">
+    <svg class="sunflower" viewBox="0 0 100 100"><use href="#sf"/></svg>
+    <svg class="sunflower" viewBox="0 0 100 100"><use href="#sf"/></svg>
+    <svg class="sunflower" viewBox="0 0 100 100"><use href="#sf"/></svg>
+    <svg class="sunflower" viewBox="0 0 100 100"><use href="#sf"/></svg>
+    <svg class="sunflower" viewBox="0 0 100 100"><use href="#sf"/></svg>
+  </div>
+
+  <div class="name">Paulina</div>
+  <div class="divider"></div>
+
+  <p class="message">
+    Hay personas que, como los <strong>girasoles</strong>, tienen la habilidad
+    de llenar cualquier lugar de luz y calidez con solo estar presentes.<br><br>
+    Tú eres una de esas personas. Tu sonrisa, tu energía y la manera en que
+    ves el mundo hacen que todo a tu alrededor florezca un poco más.<br><br>
+    Que siempre tengas girasoles en tu camino y el sol de frente,
+    tal y como te lo mereces.
+  </p>
+
+  <div class="quote">
+    "Tus ojos brillan más que cualquier girasole bajo el sol."
+  </div>
+
+  <div class="flowers-bottom">
+    <svg class="sunflower-small" viewBox="0 0 100 100"><use href="#sf"/></svg>
+    <svg class="sunflower-small" viewBox="0 0 100 100"><use href="#sf"/></svg>
+    <svg class="sunflower-small" viewBox="0 0 100 100"><use href="#sf"/></svg>
+  </div>
+
+  <div class="signature">Con mucho cariño 🌻</div>
+</div>
+
+</body>
+</html>

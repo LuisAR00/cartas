@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Paulina 🌻</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  min-height:100dvh;
+  background: linear-gradient(160deg,#fffde7 0%,#fff8e1 50%,#fce8b2 100%);
+  display:flex; justify-content:center;
+  font-family: Georgia, serif;
+}
+.page { width:100%; max-width:440px; padding:28px 16px 52px; }
+
+.header {
+  text-align:center; margin-bottom:-6px;
+  opacity:0; animation: fadeUp .8s ease .1s forwards;
+}
+.for-label { font-size:.68rem; letter-spacing:5px; text-transform:uppercase; color:#bcaaa4; }
+.name      { font-size:3rem; color:#bf360c; font-style:italic; line-height:1.05; }
+
+.bouquet svg { width:100%; height:auto; display:block; }
+
+.card {
+  background:#fff; border-radius:22px;
+  padding:28px 24px 24px;
+  margin-top:-28px;
+  box-shadow:0 10px 48px rgba(0,0,0,.10);
+  text-align:center;
+  border:1.5px solid #ffe082;
+  position:relative; z-index:10;
+  opacity:0; animation: fadeUp .7s ease 4.2s forwards;
+}
+.card-text { font-size:.97rem; color:#4e342e; line-height:2; font-style:italic; }
+.card-sign { margin-top:18px; font-size:.8rem; color:#a1887f; letter-spacing:.5px; }
+
+/* Stem drawing animation */
+.stem { stroke-dasharray:1; stroke-dashoffset:1; }
+.s7  { animation: draw 1.3s ease  0.0s  forwards; }
+.s5  { animation: draw 1.2s ease  0.1s  forwards; }
+.s6  { animation: draw 1.2s ease  0.15s forwards; }
+.s3  { animation: draw 1.1s ease  0.2s  forwards; }
+.s4  { animation: draw 1.1s ease  0.25s forwards; }
+.s1  { animation: draw 1.0s ease  0.3s  forwards; }
+.s2  { animation: draw 1.0s ease  0.35s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Greens / wrap / ribbon fade in */
+.eucalyptus { opacity:0; animation: fadeIn .8s ease  .7s forwards; }
+.leaves     { opacity:0; animation: fadeIn .8s ease  .9s forwards; }
+.wrap       { opacity:0; animation: fadeIn .8s ease 1.1s forwards; }
+.ribbon     { opacity:0; animation: fadeIn .8s ease 1.3s forwards; }
+
+/* Flowers hidden until bloom */
+.flower     { opacity:0; }
+.f1 { animation: show .01s linear 1.5s forwards; }
+.f2 { animation: show .01s linear 1.7s forwards; }
+.f3 { animation: show .01s linear 1.9s forwards; }
+.f4 { animation: show .01s linear 2.1s forwards; }
+.f5 { animation: show .01s linear 2.3s forwards; }
+.f6 { animation: show .01s linear 2.5s forwards; }
+.f7 { animation: show .01s linear 2.7s forwards; }
+
+@keyframes fadeIn  { to { opacity:1; } }
+@keyframes show    { to { opacity:1; } }
+@keyframes fadeUp  {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="for-label">para</div>
+    <div class="name">Paulina</div>
+  </div>
+
+  <div class="bouquet">
+  <svg id="bsvg" viewBox="0 0 420 700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+
+    <!-- ══ DROP SHADOW ══ -->
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#00000018"/>
+    </filter>
+
+    <!-- ══ PETAL GRADIENTS (objectBoundingBox → sigue a cada pétalo) ══ -->
+    <!-- Pétalos principales: naranja en la base, amarillo brillante en la punta -->
+    <linearGradient id="pgi" x1="0" y1="1" x2="0" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0%"   stop-color="#D84315"/>
+      <stop offset="18%"  stop-color="#EF6C00"/>
+      <stop offset="42%"  stop-color="#FFA000"/>
+      <stop offset="70%"  stop-color="#FDD835"/>
+      <stop offset="100%" stop-color="#FFF9C4"/>
+    </linearGradient>
+    <!-- Pétalos sombra (detrás) -->
+    <linearGradient id="pgo" x1="0" y1="1" x2="0" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0%"   stop-color="#BF360C" stop-opacity=".0"/>
+      <stop offset="35%"  stop-color="#E64A19" stop-opacity=".45"/>
+      <stop offset="100%" stop-color="#FF8F00" stop-opacity=".30"/>
+    </linearGradient>
+
+    <!-- ══ CENTRO — efecto domo 3‑D ══ -->
+    <radialGradient id="cdark" cx=".42" cy=".35" r=".72" gradientUnits="objectBoundingBox">
+      <stop offset="0%"   stop-color="#795548"/>
+      <stop offset="45%"  stop-color="#3E2723"/>
+      <stop offset="100%" stop-color="#140A07"/>
+    </radialGradient>
+    <radialGradient id="csheen" cx=".38" cy=".28" r=".55" gradientUnits="objectBoundingBox">
+      <stop offset="0%"   stop-color="#8D6E63" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#8D6E63" stop-opacity=".0"/>
+    </radialGradient>
+
+    <!-- ══ FORMAS DE PÉTALOS (bezier) ══ -->
+    <!-- Pétalo principal: ancho en el medio, puntas finas -->
+    <path id="pi"
+      d="M0,0
+         C 10,-7  13,-28  4.5,-50
+         C  2,-57   0,-64   0,-64
+         C  0,-64  -2,-57  -4.5,-50
+         C-13,-28 -10,-7    0,0 Z"/>
+    <!-- Pétalo sombra (un poco más corto) -->
+    <path id="po"
+      d="M0,0
+         C 8,-6  11,-26  3.8,-47
+         C 1.6,-53  0,-59  0,-59
+         C  0,-59 -1.6,-53 -3.8,-47
+         C-11,-26  -8,-6    0,0 Z"/>
+
+    <!-- ══ GIRASOL — todo centrado en (0,0) ══ -->
+    <g id="sf">
+      <!-- 16 pétalos sombra (capa trasera) -->
+      <use href="#po" fill="url(#pgo)" transform="rotate(0)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(22.5)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(45)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(67.5)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(90)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(112.5)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(135)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(157.5)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(180)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(202.5)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(225)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(247.5)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(270)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(292.5)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(315)"/>
+      <use href="#po" fill="url(#pgo)" transform="rotate(337.5)"/>
+      <!-- 16 pétalos principales (capa delantera, offset 11.25°) -->
+      <use href="#pi" fill="url(#pgi)" transform="rotate(11.25)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(33.75)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(56.25)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(78.75)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(101.25)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(123.75)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(146.25)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(168.75)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(191.25)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(213.75)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(236.25)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(258.75)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(281.25)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(303.75)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(326.25)"/>
+      <use href="#pi" fill="url(#pgi)" transform="rotate(348.75)"/>
+      <!-- venas sobre cada pétalo -->
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(11.25)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(33.75)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(56.25)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(78.75)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(101.25)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(123.75)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(146.25)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(168.75)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(191.25)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(213.75)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(236.25)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(258.75)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(281.25)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(303.75)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(326.25)"/>
+      <line x1="0" y1="-10" x2="0" y2="-58" stroke="#F57F17" stroke-width=".55" opacity=".35" transform="rotate(348.75)"/>
+      <!-- centro oscuro (anillo exterior) -->
+      <circle r="25" fill="#140A07"/>
+      <!-- domo 3‑D -->
+      <circle r="24" fill="url(#cdark)"/>
+      <!-- anillo de transición -->
+      <circle r="17" fill="#3E2723"/>
+      <!-- disco interno -->
+      <circle r="11" fill="#4E342E"/>
+      <!-- anillo de polen (18 puntitos amarillo-dorado) -->
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(0)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(20)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(40)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(60)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(80)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(100)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(120)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(140)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(160)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(180)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(200)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(220)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(240)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(260)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(280)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(300)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(320)"/>
+      <circle cx="0" cy="-19" r="1.8" fill="#FFD600" opacity=".90" transform="rotate(340)"/>
+      <!-- semillas (espiral de Fibonacci / ángulo dorado — generadas por JS) -->
+      <g id="sf-seeds"/>
+      <!-- brillo domo -->
+      <circle r="24" fill="url(#csheen)"/>
+    </g>
+
+  </defs>
+
+  <!-- ══ TALLOS (se dibujan solos) ══ -->
+  <g stroke="#4CAF50" stroke-linecap="round" fill="none">
+    <path class="stem s7" pathLength="1" d="M210,130 Q212,295 210,466" stroke-width="7" stroke="#558B2F"/>
+    <path class="stem s5" pathLength="1" d="M148,178 Q168,318 210,466" stroke-width="6" stroke="#558B2F"/>
+    <path class="stem s6" pathLength="1" d="M272,181 Q252,318 210,466" stroke-width="6" stroke="#558B2F"/>
+    <path class="stem s3" pathLength="1" d="M82,225  Q126,338 210,466" stroke-width="5" stroke="#558B2F"/>
+    <path class="stem s4" pathLength="1" d="M338,222 Q294,338 210,466" stroke-width="5" stroke="#558B2F"/>
+    <path class="stem s1" pathLength="1" d="M174,282 Q192,378 210,466" stroke-width="4" stroke="#558B2F"/>
+    <path class="stem s2" pathLength="1" d="M246,279 Q228,378 210,466" stroke-width="4" stroke="#558B2F"/>
+  </g>
+
+  <!-- ══ EUCALIPTO (tendencia) ══ -->
+  <g class="eucalyptus">
+    <path d="M70,466 Q55,415 40,350" stroke="#558B2F" stroke-width="2.5" fill="none"/>
+    <ellipse cx="65"  cy="452" rx="15" ry="7"  fill="#78909C" stroke="#546E7A" stroke-width=".8" transform="rotate(-56,65,452)"/>
+    <ellipse cx="57"  cy="424" rx="13" ry="6"  fill="#78909C" stroke="#546E7A" stroke-width=".8" transform="rotate(-51,57,424)"/>
+    <ellipse cx="50"  cy="396" rx="12" ry="5.5" fill="#78909C" stroke="#546E7A" stroke-width=".8" transform="rotate(-47,50,396)"/>
+    <ellipse cx="44"  cy="370" rx="11" ry="5"  fill="#78909C" stroke="#546E7A" stroke-width=".8" transform="rotate(-44,44,370)"/>
+    <path d="M350,466 Q365,415 380,350" stroke="#558B2F" stroke-width="2.5" fill="none"/>
+    <ellipse cx="355" cy="452" rx="15" ry="7"  fill="#78909C" stroke="#546E7A" stroke-width=".8" transform="rotate(56,355,452)"/>
+    <ellipse cx="363" cy="424" rx="13" ry="6"  fill="#78909C" stroke="#546E7A" stroke-width=".8" transform="rotate(51,363,424)"/>
+    <ellipse cx="370" cy="396" rx="12" ry="5.5" fill="#78909C" stroke="#546E7A" stroke-width=".8" transform="rotate(47,370,396)"/>
+    <ellipse cx="376" cy="370" rx="11" ry="5"  fill="#78909C" stroke="#546E7A" stroke-width=".8" transform="rotate(44,376,370)"/>
+  </g>
+
+  <!-- ══ HOJAS ══ -->
+  <g class="leaves" fill="#66BB6A" stroke="#388E3C" stroke-width="1">
+    <ellipse cx="120" cy="322" rx="30" ry="12" transform="rotate(-38,120,322)"/>
+    <ellipse cx="300" cy="328" rx="30" ry="12" transform="rotate(38,300,328)"/>
+    <ellipse cx="98"  cy="384" rx="26" ry="10" transform="rotate(-43,98,384)"/>
+    <ellipse cx="322" cy="390" rx="26" ry="10" transform="rotate(43,322,390)"/>
+    <ellipse cx="154" cy="415" rx="23" ry="9"  transform="rotate(-20,154,415)"/>
+    <ellipse cx="268" cy="420" rx="23" ry="9"  transform="rotate(20,268,420)"/>
+  </g>
+
+  <!-- ══ PAPEL KRAFT ══ -->
+  <g class="wrap" filter="url(#sh)">
+    <polygon points="124,460 296,460 256,640 164,640" fill="#C49A6C"/>
+    <polygon points="124,460 210,460 194,640 164,640" fill="#D4AD7A" opacity=".40"/>
+    <line x1="137" y1="460" x2="167" y2="640" stroke="#A07840" stroke-width="1"   opacity=".33"/>
+    <line x1="178" y1="460" x2="193" y2="640" stroke="#A07840" stroke-width="1"   opacity=".26"/>
+    <line x1="210" y1="460" x2="210" y2="640" stroke="#A07840" stroke-width=".8"  opacity=".26"/>
+    <line x1="242" y1="460" x2="227" y2="640" stroke="#A07840" stroke-width="1"   opacity=".26"/>
+    <line x1="280" y1="460" x2="253" y2="640" stroke="#A07840" stroke-width="1"   opacity=".33"/>
+    <line x1="124" y1="460" x2="296" y2="460" stroke="#E8C38A" stroke-width="2.5"/>
+    <line x1="164" y1="640" x2="256" y2="640" stroke="#A07840" stroke-width="1.5" opacity=".45"/>
+  </g>
+
+  <!-- ══ MOÑO ══ -->
+  <g class="ribbon">
+    <rect x="148" y="485" width="124" height="26" rx="3" fill="#B71C1C"/>
+    <rect x="148" y="491" width="124" height="10" fill="#EF5350" opacity=".50"/>
+    <line x1="148" y1="485" x2="272" y2="485" stroke="#FF5252" stroke-width="1.5" opacity=".55"/>
+    <path d="M205,497 C192,477 154,459 147,479 C140,498 168,507 205,501" fill="#C62828" stroke="#B71C1C" stroke-width="1"/>
+    <path d="M215,497 C228,477 266,459 273,479 C280,498 252,507 215,501" fill="#E53935" stroke="#B71C1C" stroke-width="1"/>
+    <ellipse cx="210" cy="499" rx="11" ry="9" fill="#B71C1C" stroke="#880E4F" stroke-width="1"/>
+    <path d="M204,508 C196,529 183,543 172,559" stroke="#C62828" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M216,508 C224,529 237,546 248,561" stroke="#E53935" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- ══ GIRASOLES — brotan y giran ══ -->
+  <!-- F1 atrás-izquierda -->
+  <g class="flower f1" transform="translate(174,261)">
+    <animateTransform attributeName="transform" type="scale"
+      values="0;1.22;1" keyTimes="0;0.62;1" dur=".9s" begin="1.5s" fill="freeze" additive="sum"/>
+    <animateTransform attributeName="transform" type="rotate"
+      from="0" to="360" dur="11s" begin="1.5s" repeatCount="indefinite" additive="sum"/>
+    <use href="#sf" transform="scale(.64)"/>
+  </g>
+  <!-- F2 atrás-derecha -->
+  <g class="flower f2" transform="translate(246,258)">
+    <animateTransform attributeName="transform" type="scale"
+      values="0;1.22;1" keyTimes="0;0.62;1" dur=".9s" begin="1.7s" fill="freeze" additive="sum"/>
+    <animateTransform attributeName="transform" type="rotate"
+      from="0" to="360" dur="10s" begin="1.7s" repeatCount="indefinite" additive="sum"/>
+    <use href="#sf" transform="scale(.64)"/>
+  </g>
+  <!-- F3 lateral-izquierda -->
+  <g class="flower f3" transform="translate(82,204)">
+    <animateTransform attributeName="transform" type="scale"
+      values="0;1.2;1" keyTimes="0;0.62;1" dur=".9s" begin="1.9s" fill="freeze" additive="sum"/>
+    <animateTransform attributeName="transform" type="rotate"
+      from="0" to="360" dur="13s" begin="1.9s" repeatCount="indefinite" additive="sum"/>
+    <use href="#sf" transform="scale(.78)"/>
+  </g>
+  <!-- F4 lateral-derecha -->
+  <g class="flower f4" transform="translate(338,201)">
+    <animateTransform attributeName="transform" type="scale"
+      values="0;1.2;1" keyTimes="0;0.62;1" dur=".9s" begin="2.1s" fill="freeze" additive="sum"/>
+    <animateTransform attributeName="transform" type="rotate"
+      from="0" to="360" dur="12s" begin="2.1s" repeatCount="indefinite" additive="sum"/>
+    <use href="#sf" transform="scale(.78)"/>
+  </g>
+  <!-- F5 media-izquierda -->
+  <g class="flower f5" transform="translate(148,156)">
+    <animateTransform attributeName="transform" type="scale"
+      values="0;1.18;1" keyTimes="0;0.62;1" dur=".95s" begin="2.3s" fill="freeze" additive="sum"/>
+    <animateTransform attributeName="transform" type="rotate"
+      from="0" to="360" dur="14s" begin="2.3s" repeatCount="indefinite" additive="sum"/>
+    <use href="#sf" transform="scale(.91)"/>
+  </g>
+  <!-- F6 media-derecha -->
+  <g class="flower f6" transform="translate(272,159)">
+    <animateTransform attributeName="transform" type="scale"
+      values="0;1.18;1" keyTimes="0;0.62;1" dur=".95s" begin="2.5s" fill="freeze" additive="sum"/>
+    <animateTransform attributeName="transform" type="rotate"
+      from="0" to="360" dur="15s" begin="2.5s" repeatCount="indefinite" additive="sum"/>
+    <use href="#sf" transform="scale(.91)"/>
+  </g>
+  <!-- F7 centro — la más grande, última en brotar -->
+  <g class="flower f7" transform="translate(210,109)">
+    <animateTransform attributeName="transform" type="scale"
+      values="0;1.15;1" keyTimes="0;0.62;1" dur="1.05s" begin="2.7s" fill="freeze" additive="sum"/>
+    <animateTransform attributeName="transform" type="rotate"
+      from="0" to="360" dur="16s" begin="2.7s" repeatCount="indefinite" additive="sum"/>
+    <use href="#sf" transform="scale(1.06)"/>
+  </g>
+
+  </svg>
+  </div>
+
+  <div class="card">
+    <div class="card-text">
+      Hay personas que iluminan cada lugar<br>
+      en el que están, como los girasoles<br>
+      que siempre buscan el sol.<br><br>
+      Tú eres esa persona, Paulina.<br>
+      Y tus ojos brillan<br>
+      más que cualquier girasol.
+    </div>
+    <div class="card-sign">— Con todo el cariño del mundo &nbsp;🌻</div>
+  </div>
+
+</div>
+
+<script>
+// Genera semillas en espiral de Fibonacci (ángulo dorado = 137.508°)
+// y las inserta en el <g id="sf-seeds"> que vive en <defs>
+(function() {
+  const g = document.getElementById('sf-seeds');
+  if (!g) return;
+  const N = 48;
+  const GA = 137.508 * Math.PI / 180;
+  const ns = 'http://www.w3.org/2000/svg';
+  for (let i = 1; i <= N; i++) {
+    const r  = 15.8 * Math.sqrt(i / N);
+    const a  = i * GA;
+    const x  = r * Math.cos(a);
+    const y  = r * Math.sin(a);
+    const sr = Math.max(1.05, 2.4 - (i / N) * 1.1);
+    const e  = document.createElementNS(ns, 'ellipse');
+    e.setAttribute('cx', x.toFixed(2));
+    e.setAttribute('cy', y.toFixed(2));
+    e.setAttribute('rx', sr.toFixed(2));
+    e.setAttribute('ry', (sr * 0.72).toFixed(2));
+    // Cada semilla orientada radialmente
+    const angDeg = (a * 180 / Math.PI).toFixed(1);
+    e.setAttribute('transform', `rotate(${angDeg},${x.toFixed(2)},${y.toFixed(2)})`);
+    // Las semillas exteriores son más claras
+    const lum = Math.round(28 + (i / N) * 18);
+    e.setAttribute('fill', `rgb(${lum},${Math.round(lum*0.75)},${Math.round(lum*0.65)})`);
+    g.appendChild(e);
+  }
+})();
+</script>
+
+</body>
+</html>
